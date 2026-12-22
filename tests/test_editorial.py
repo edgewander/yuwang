@@ -32,12 +32,13 @@ with sync_playwright() as pw:
         assert page.locator(".prison-topic-list a").count() == 244
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "home overflow")
         page.wait_for_function("document.querySelector('.prison-feature img').naturalWidth > 0", timeout=20000)
+        page.wait_for_function("document.querySelector('.VPNavBarTitle img.logo')?.naturalWidth > 0", timeout=10000)
         if width in (1440,390):
             page.screenshot(path=str(out / f"home-{width}.png"))
         page.locator(".prison-topic summary").first.click()
         assert page.locator(".prison-topic details").first.get_attribute("open") is not None
         page.locator(".prison-topic summary").first.click()
-        page.locator(".prison-story").first.click()
+        page.locator(".prison-feature").click()
         page.locator(".vp-doc h1").wait_for(timeout=20000)
         assert "沃尔特拉" in page.locator(".vp-doc h1").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,"article overflow")
