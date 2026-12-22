@@ -604,3 +604,8 @@
  .prison-section-heading{flex-wrap:wrap}
  .VPDoc{padding-left:15px!important;padding-right:15px!important}
 }
+
+/* Keep documentary portraits and other article imagery legible. */
+.prison-feature img{object-position:center 42%}
+.vp-doc p:has(>img){margin-bottom:10px!important}
+.vp-doc p > img{margin-top:16px!important;margin-bottom:12px!important}
