@@ -5,6 +5,7 @@ export default defineConfig({
   title: '狱望 Prison Art',
   description: '汇集监狱与人文艺术相关的内容，探讨人性、救赎与自由。',
   ignoreDeadLinks: true,
+  appearance: 'force-dark',
 
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -43,7 +44,7 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '全部文章', link: '/cat-art' },
+      { text: '全部专题', link: '/#topics' },
       {
         text: '监狱地图',
         link: 'https://map.prison-art.cn',
@@ -75,7 +76,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/edgewander/prison-art' },
+      { icon: 'github', link: 'https://github.com/edgewander/yuwang' },
     ],
 
     footer: {
