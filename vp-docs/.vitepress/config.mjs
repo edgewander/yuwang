@@ -1,4 +1,6 @@
 import { defineConfig } from 'vitepress'
+import { copyFile, mkdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -20,6 +22,13 @@ export default defineConfig({
 
   cleanUrls: true,
 
+  // Keep the original site logo at the public URL used by the nav and favicon.
+  async buildEnd({ srcDir, outDir }) {
+    const dir = resolve(outDir, 'images')
+    await mkdir(dir, { recursive: true })
+    await copyFile(resolve(srcDir, 'images/logo.webp'), resolve(dir, 'logo.webp'))
+  },
+
   sitemap: {
     hostname: 'https://prison-art.cn',
   },
@@ -27,6 +36,10 @@ export default defineConfig({
   themeConfig: {
     logo: '/images/logo.webp',
     siteTitle: '狱望 Prison Art',
+    sidebarMenuLabel: '专题',
+    returnToTopLabel: '返回顶部',
+    outline: { label: '本页目录' },
+    docFooter: { prev: '上一篇', next: '下一篇' },
 
     search: {
       provider: 'local',
