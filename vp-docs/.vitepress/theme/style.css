@@ -23,7 +23,7 @@
   --vp-c-divider: #2a2520;
 
   --vp-sidebar-bg: #0a0806;
-  --vp-sidebar-width: 300px;
+  --vp-sidebar-width: 258px;
 
   --vp-font-family-base: 'Noto Serif SC', 'Songti SC', serif;
   --vp-font-family-mono: 'Space Mono', monospace;
@@ -91,9 +91,7 @@
   background: var(--ink) !important;
 }
 
-.VPContent {
-  padding-top: 0 !important;
-}
+/* Let VitePress reserve its normal navigation height. */
 
 .VPSidebar {
   background: var(--vp-sidebar-bg) !important;
@@ -305,7 +303,7 @@
 
 /* Accessibility: images without alt get a warning border */
 .vp-doc img:not([alt]) {
-  border: 2px dashed #c8001e !important;
+  /* Missing alternative text is audited separately, not shown as a warning on the public page. */
 }
 
 .vp-doc hr {
@@ -500,3 +498,114 @@
   outline: 2px solid var(--red) !important;
   outline-offset: 2px !important;
 }
+
+/* Editorial home and mobile reading — preserve the existing ink/paper identity. */
+:root,.dark {
+  --vp-c-brand-1:#e66a71;
+  --vp-c-brand-2:#ef898e;
+  --vp-c-brand-3:#c8001e;
+  --vp-c-brand-soft:rgba(200,0,30,.14);
+  --vp-font-family-base: "Noto Serif SC","Songti SC","STSong","Noto Serif CJK SC",serif;
+}
+.VPNavBarTitle .title {font-family:var(--font-serif)!important;font-size:17px!important;color:var(--paper)!important;letter-spacing:0!important;text-transform:none!important}
+.VPNavBarTitle .logo{height:31px;width:31px;object-fit:contain}
+.VPNavBarMenuLink{font-family:var(--font-serif)!important;font-size:14px!important;letter-spacing:0!important}
+.VPSidebarItem{padding:0 6px!important;border-left:none!important;letter-spacing:0!important}
+.VPSidebarItem .item{min-height:40px;padding:3px 6px}
+.VPSidebarItem .text{font-size:14px!important;line-height:1.55!important}
+.VPSidebarItem.is-active .text{color:#e8868b!important}
+.VPLocalNav{background:var(--ink2)!important}
+.VPDoc .content-container{max-width:740px!important}
+.vp-doc{font-size:17px;line-height:1.85;overflow-wrap:anywhere}
+.vp-doc p,.vp-doc li{font-size:17px;line-height:1.85!important}
+.vp-doc pre{max-width:100%;overflow:auto}
+.vp-doc iframe,.vp-doc video,.vp-doc audio{max-width:100%}
+.vp-doc table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.vp-doc .header-anchor{border:0!important}
+.vp-doc a[href]:focus-visible{outline-color:#e66a71!important}
+.prison-home{max-width:1200px;margin:auto;padding:40px 32px 64px;color:var(--paper);font-family:var(--font-serif);overflow-wrap:anywhere}
+.prison-home a{color:inherit;text-decoration:none}
+.prison-masthead{display:grid;grid-template-columns:1fr 1.1fr;background:#15120f;border:1px solid #342e28;min-height:340px}
+.prison-intro{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.prison-intro h1{font-size:clamp(42px,6vw,74px);font-weight:800;line-height:1.08;letter-spacing:.045em}
+.prison-intro h1 span{display:block;font-family:var(--font-display),serif;font-size:clamp(17px,2.4vw,27px);font-weight:700;letter-spacing:.14em;color:#e67c80;margin-top:13px}
+.prison-intro p{font-size:clamp(17px,2vw,21px);line-height:1.85;color:#d4ccbe;margin:22px 0 24px}
+.prison-home-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prison-home-actions a{font-size:14px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;line-height:1.35}
+.prison-primary{background:#a8222e;color:#fff4ea!important;font-weight:650}
+.prison-primary:hover{background:#be343f}
+.prison-secondary{border:1px solid #70675a;color:#eee3cf!important}
+.prison-secondary:hover{background:#251f19}
+.prison-feature{display:flex;flex-direction:column;min-width:0;background:#201b16;position:relative}
+.prison-feature img{width:100%;height:100%;min-height:230px;max-height:380px;object-fit:cover;display:block}
+.prison-feature-copy{padding:20px 24px 23px;border-top:3px solid #a8222e}
+.prison-feature-copy span,.prison-story span{font-size:12px;color:#dcaa98;letter-spacing:.06em}
+.prison-feature-copy h2{font-size:24px;line-height:1.4;margin:8px 0;font-weight:700}
+.prison-feature-copy p{font-size:14px;color:#bcb2a6;line-height:1.65}
+.prison-editorial{padding-top:36px}
+.prison-section-heading{display:flex;align-items:baseline;gap:12px;justify-content:space-between;border-bottom:1px solid #514737;padding-bottom:12px;margin-bottom:18px}
+.prison-section-heading h2{font-size:24px;font-weight:700;line-height:1.35}
+.prison-section-heading span{font-size:13px;color:#b9ae9d}
+.prison-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.prison-story{display:flex;flex-direction:column;background:#181410;border:1px solid #342e28;min-width:0}
+.prison-story img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#2c2520}
+.prison-story>div{padding:17px 18px 20px}
+.prison-story h3{margin-top:7px;font-size:18px;line-height:1.5;font-weight:650}
+.prison-feature:hover h2,.prison-story:hover h3{color:#e8aaa0}
+.prison-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.prison-topic{background:#161310;border:1px solid #342e28;padding:22px;min-width:0}
+.prison-topic-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.prison-topic-en{font:11px var(--font-mono);color:#e38788;letter-spacing:.13em;margin-bottom:6px}
+.prison-topic h3{font-size:21px;font-weight:700;line-height:1.35}
+.prison-category-link{color:#cdbb9e!important;font-size:14px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.prison-topic-desc{font-size:14px;color:#b9ae9d;margin:9px 0 16px;line-height:1.6}
+.prison-topic-list{list-style:none;padding:0;margin:0}
+.prison-topic-list li{border-top:1px solid #322b24}
+.prison-topic-list a{display:flex;align-items:center;min-height:44px;padding:10px 0;line-height:1.55;font-size:15px;color:#ddd4c6}
+.prison-topic-list a:hover{color:#eea59a}
+.prison-topic details{margin-top:4px}
+.prison-topic summary{cursor:pointer;color:#cdbb9e;min-height:44px;padding:12px 0;font-size:14px}
+.prison-home-footer{margin:40px 0 0;padding-top:20px;border-top:1px solid #514737;display:flex;flex-wrap:wrap;gap:24px;font-size:15px;color:#cdbb9e}
+#topics{scroll-margin-top:calc(var(--vp-nav-height) + 10px)}
+@media(max-width:767px){
+ .VPDoc{padding:24px 18px 72px!important}
+ .vp-doc h1{font-size:29px!important;line-height:1.35!important}
+ .vp-doc h2{font-size:21px!important;line-height:1.45!important;margin-top:32px!important}
+ .vp-doc h3{font-size:18px!important}
+ .vp-doc p,.vp-doc li{font-size:17px;line-height:1.9!important}
+ .vp-doc img{margin:20px auto!important}
+ .vp-doc blockquote{padding:13px 15px!important}
+ .vp-doc table th,.vp-doc table td{padding:9px 10px!important}
+ .submit-form-wrap input,.submit-form-wrap select,.submit-form-wrap textarea{font-size:16px}
+ .prison-home{padding:16px 16px 44px}
+ .prison-masthead{grid-template-columns:minmax(0,1fr)}
+ .prison-intro{padding:26px 21px 24px}
+ .prison-intro h1{font-size:46px}
+ .prison-feature img{height:auto;min-height:0;max-height:none;aspect-ratio:16/10}
+ .prison-feature-copy{padding:16px 18px 20px}
+ .prison-feature-copy h2{font-size:21px}
+ .prison-editorial{padding-top:28px}
+ .prison-feature-grid,.prison-topic-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .prison-story{flex-direction:row;align-items:stretch}
+ .prison-story img{width:34%;min-height:120px;height:auto;object-fit:cover;flex-shrink:0;aspect-ratio:auto}
+ .prison-story>div{padding:12px;flex:1}
+ .prison-story h3{font-size:17px}
+ .prison-section-heading h2{font-size:21px}
+ .prison-section-heading span{font-size:12px}
+ .prison-topic{padding:18px}
+ .VPSidebarItem .item{min-height:44px}
+ .VPNavBarTitle .title{font-size:16px!important}
+}
+@media(max-width:360px){
+ .prison-home{padding:12px 12px 40px}
+ .prison-intro h1{font-size:40px}
+ .prison-intro p{font-size:16px}
+ .prison-home-actions a{width:100%}
+ .prison-section-heading{flex-wrap:wrap}
+ .VPDoc{padding-left:15px!important;padding-right:15px!important}
+}
+
+/* Keep documentary portraits and other article imagery legible. */
+.prison-feature img{object-position:center 42%}
+.vp-doc p:has(>img){margin-bottom:10px!important}
+.vp-doc p > img{margin-top:16px!important;margin-bottom:12px!important}

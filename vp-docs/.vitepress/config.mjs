@@ -1,10 +1,13 @@
 import { defineConfig } from 'vitepress'
+import { copyFile, mkdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
 
 export default defineConfig({
   lang: 'zh-CN',
   title: '狱望 Prison Art',
   description: '汇集监狱与人文艺术相关的内容，探讨人性、救赎与自由。',
   ignoreDeadLinks: true,
+  appearance: 'force-dark',
 
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -19,6 +22,13 @@ export default defineConfig({
 
   cleanUrls: true,
 
+  // Keep the original site logo at the public URL used by the nav and favicon.
+  async buildEnd({ srcDir, outDir }) {
+    const dir = resolve(outDir, 'images')
+    await mkdir(dir, { recursive: true })
+    await copyFile(resolve(srcDir, 'images/logo.webp'), resolve(dir, 'logo.webp'))
+  },
+
   sitemap: {
     hostname: 'https://prison-art.cn',
   },
@@ -26,6 +36,10 @@ export default defineConfig({
   themeConfig: {
     logo: '/images/logo.webp',
     siteTitle: '狱望 Prison Art',
+    sidebarMenuLabel: '专题',
+    returnToTopLabel: '返回顶部',
+    outline: { label: '本页目录' },
+    docFooter: { prev: '上一篇', next: '下一篇' },
 
     search: {
       provider: 'local',
@@ -43,7 +57,7 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '全部文章', link: '/cat-art' },
+      { text: '全部专题', link: '/#topics' },
       {
         text: '监狱地图',
         link: 'https://map.prison-art.cn',
@@ -75,7 +89,7 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/edgewander/prison-art' },
+      { icon: 'github', link: 'https://github.com/edgewander/yuwang' },
     ],
 
     footer: {
