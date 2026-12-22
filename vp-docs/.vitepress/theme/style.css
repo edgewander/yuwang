@@ -609,3 +609,10 @@
 .prison-feature img{object-position:center 42%}
 .vp-doc p:has(>img){margin-bottom:10px!important}
 .vp-doc p > img{margin-top:16px!important;margin-bottom:12px!important}
+
+/* User-controlled reading size, stored locally; no tracking. */
+.reading-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 18px;font:13px/1.5 system-ui,sans-serif;color:#c5b9ab}
+.reading-controls span{margin-right:5px}
+.reading-controls button{border:1px solid #62584c;background:transparent;color:#e9dfd0;padding:8px 13px;min-height:44px;border-radius:4px;cursor:pointer}
+.reading-controls button[aria-pressed="true"]{background:#e2d4bd;border-color:#e2d4bd;color:#211b16;font-weight:650}
+.vp-doc p,.vp-doc li,.vp-doc blockquote,.vp-doc td{font-size:var(--reading-font-size,17px)}

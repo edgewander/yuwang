@@ -43,6 +43,15 @@ with sync_playwright() as pw:
         assert "沃尔特拉" in page.locator(".vp-doc h1").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,"article overflow")
         assert page.locator(".vp-doc p").count() > 0
+        page.get_by_role("button",name="大字",exact=True).click()
+        assert page.locator(".vp-doc p").first.evaluate("(e)=>getComputedStyle(e).fontSize")=="20px"
+        page.reload(wait_until="domcontentloaded")
+        page.get_by_role("button",name="大字",exact=True).wait_for()
+        page.wait_for_function("document.querySelector('.reading-controls button[aria-pressed=true]').textContent==='大字'")
+        assert page.locator(".vp-doc p").first.evaluate("(e)=>getComputedStyle(e).fontSize")=="20px"
+        page.get_by_role("button",name="特大",exact=True).click()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width,"large text overflow")
+        page.get_by_role("button",name="标准",exact=True).click()
         if width in (1440,390):
             page.screenshot(path=str(out / f"article-{width}.png"))
         page.goto(base+"/cat-travel", wait_until="domcontentloaded")
