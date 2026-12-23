@@ -26,6 +26,13 @@ title: 狱望 Prison Art
 <a class="prison-story" href="/11.5"><img src="./images/11.5.5.webp" loading="lazy" alt="《安徽监狱旅游线路提要》文章配图"><div><span>监狱建筑与历史</span><h3>安徽监狱旅游线路提要</h3></div></a>
 </div>
 </section>
+<section class="prison-editorial" aria-labelledby="related-sites-heading">
+<div class="prison-section-heading"><h2 id="related-sites-heading">相关网站</h2></div>
+<div class="prison-home-actions" style="flex-wrap:wrap;gap:12px;"><a class="prison-secondary" href="https://shenghua.prison-art.cn/">王胜华个人主页 ›</a>
+<a class="prison-secondary" href="https://map.prison-art.cn/">世界监狱博物馆地图 ›</a>
+<a class="prison-secondary" href="https://wander.prison-art.cn/">游荡者日历 ›</a>
+<a class="prison-secondary" href="https://edgewander.github.io/earth-voice/">地球之声 ›</a></div>
+</section>
 <section id="topics" class="prison-editorial" aria-labelledby="topics-heading"><div class="prison-section-heading"><h2 id="topics-heading">全部专题</h2><span>8 个专题 · 244 个条目</span></div>
 <div class="prison-topic-grid">
 <section class="prison-topic">

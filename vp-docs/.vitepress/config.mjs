@@ -60,7 +60,16 @@ export default defineConfig({
       { text: '全部专题', link: '/#topics' },
       {
         text: '监狱地图',
-        link: 'https://map.prison-art.cn',
+        link: 'https://map.prison-art.cn/',
+      },
+      {
+        text: '相关网站',
+        items: [
+          { text: '王胜华个人主页', link: 'https://shenghua.prison-art.cn/' },
+          { text: '世界监狱博物馆地图', link: 'https://map.prison-art.cn/' },
+          { text: '游荡者日历', link: 'https://wander.prison-art.cn/' },
+          { text: '地球之声', link: 'https://edgewander.github.io/earth-voice/' },
+        ],
       },
     ],
 
